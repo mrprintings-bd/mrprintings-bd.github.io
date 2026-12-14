@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MR Printing Press and Digital Signage</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#0B1020;--card:#161e33;--ink:#EEF1F8;--muted:#a3adc4;--line:#2a3550;--c:#009FDA;--m:#D81B60;--y:#FFC107;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.bars{display:flex;height:8px}.bars i{flex:1}.bars i:nth-child(1){background:var(--c)}.bars i:nth-child(2){background:var(--m)}.bars i:nth-child(3){background:var(--y)}.bars i:nth-child(4){background:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
+.badge{background:#fff;border-radius:12px;padding:6px 10px;display:inline-flex;align-items:center}
+.badge img{height:40px;width:auto;display:block}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;line-height:1.15;text-decoration:none}
+.btn{display:inline-block;background:var(--y);color:#14213D;border:0;border-radius:999px;padding:12px 22px;font:800 16px/1.2 inherit;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:scale(1.05)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:10px 20px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+h1,h2{line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,6vw,56px);font-weight:800}
+.intro{padding:26px 20px 10px;max-width:1100px;margin:0 auto}
+.intro p{color:var(--muted);margin:10px 0 0;max-width:36em}
+.row{overflow-x:auto;padding:7px 0}
+.track{display:flex;width:max-content}
+.tile{flex:0 0 auto;width:172px;margin-right:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tile .ph{height:84px;width:100%;object-fit:cover;display:block}
+.c0{background:linear-gradient(135deg,var(--c),#0b3d57)}.c1{background:linear-gradient(135deg,var(--m),#5a0d2d)}.c2{background:linear-gradient(135deg,var(--y),#8a5a00)}.c3{background:linear-gradient(135deg,#7c4dff,#1a1050)}
+.nm{padding:10px 12px;font-weight:700;font-size:15px;line-height:1.25;min-height:54px}
+.sec{padding:56px 0 10px}
+.chips{position:sticky;top:0;z-index:6;display:flex;gap:8px;overflow-x:auto;padding:10px 20px;background:rgba(11,16,32,.94);border-bottom:1px solid var(--line)}
+.chips a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.chips a:hover{border-color:var(--y)}
+.cat{scroll-margin-top:60px;padding-top:30px}
+.cat h3{font-size:clamp(22px,4vw,32px);font-weight:800;margin:0 auto 4px;max-width:1100px;padding:0 20px;display:flex;align-items:center;gap:12px}
+.cat h3 i{display:inline-block;width:34px;height:8px;border-radius:4px;background:var(--c)}
+.cat:nth-of-type(3n+2) h3 i{background:var(--m)}.cat:nth-of-type(3n) h3 i{background:var(--y)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 20px 28px;margin-top:6px}
+.proj{flex:0 0 270px;scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.proj .vid{aspect-ratio:16/10;border-radius:16px;display:grid;place-items:center;position:relative}
+.play{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center}
+.play::after{content:"";border-left:18px solid #14213D;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.proj b{display:block;margin-top:10px;font-size:18px}
+.proj span{color:var(--muted);font-size:14px}
+.find{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.box h3{margin:0 0 6px;font-size:18px}
+.box p{margin:0;color:var(--muted);font-size:16px}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 90px;color:var(--muted);font-size:15px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;background:#25D366;color:#0b2e17;font-weight:800;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+dialog{border:0;border-radius:16px;padding:0;background:var(--card);color:var(--ink);width:min(720px,92vw)}
+dialog::backdrop{background:rgba(5,8,18,.8)}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:800}
+.dbody{padding:0 18px 22px;color:var(--muted)}
+.dbody video{width:100%;border-radius:10px;background:#000}
+.gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.gate.off{transform:translateY(-102%)}
+.gate>div{position:relative;z-index:1;max-width:560px}
+.gate h1{font-size:clamp(34px,8vw,64px);font-weight:800;margin:20px 0 10px}
+.gate p{color:var(--muted);margin:0 0 24px}
+.gate .badge{padding:12px 16px;border-radius:20px}.gate .badge img{height:96px}
+.blob{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.5}
+.b1{background:var(--c);left:-12vmax;top:-12vmax}.b2{background:var(--m);right:-14vmax;top:10vmax}.b3{background:var(--y);left:10vmax;bottom:-22vmax;opacity:.4}
+@media(prefers-reduced-motion:no-preference){
+.row{overflow:hidden}
+.track{animation:roll var(--d,40s) linear infinite}
+.track.rev{animation-direction:reverse}
+.row:hover .track{animation-play-state:paused}
+.proj:nth-child(odd) .vid{animation:bob 5s ease-in-out infinite alternate}
+.proj:nth-child(even) .vid{animation:bob 6s ease-in-out infinite alternate-reverse}
+.proj:hover .vid{transform:scale(1.04)}
+.proj .vid{transition:transform .25s}
+.b1{animation:drift 9s ease-in-out infinite alternate}.b2{animation:drift 11s ease-in-out infinite alternate-reverse}.b3{animation:drift 13s ease-in-out infinite alternate}
+.gate .badge,.gate h1,.gate p,.gate .btn{animation:up .8s ease-out both}
+.gate h1{animation-delay:.15s}.gate p{animation-delay:.3s}.gate .btn{animation-delay:.45s}
+.fab{animation:pulse 2.4s ease-out infinite}
+@keyframes roll{to{transform:translateX(-50%)}}
+@keyframes bob{to{transform:translateY(-10px)}}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+}
+@media(prefers-reduced-motion:reduce){.dup{display:none}.gate{transition:none}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+<i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+<div>
+<span class="badge"><img src="MR%20Digital%20Signage%20logo.png" alt="MR Printing Press logo" onerror="this.parentNode.style.display='none'"></span>
+<h1>MR Printing Press and Digital Signage</h1>
+<p>Quality, time, trust. Meherpur’s print shop for banners, stickers, stamps, gifts and signs.</p>
+<button class="btn" id="enter" type="button">Enter</button>
+</div>
+</div>
+
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="top">
+<a class="brand" href="#top"><span class="badge"><img src="MR%20Digital%20Signage%20logo.png" alt="" onerror="this.parentNode.style.display='none'"></span><span>MR Printing Press<br>and Digital Signage</span></a>
+<a class="btn" data-wa href="https://wa.me/8801330525615" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<main id="top">
+<div class="intro"><h2>Everything we print.</h2><p>Banners, stickers, custom designs, lighting boards, interior and exterior decoration, awards, stamps and office printing, each in its own section. Ask us for anything you don’t see.</p></div>
+<nav class="chips" id="chips" aria-label="Product sections"></nav>
+<div id="rows"></div>
+
+<div class="wrap sec"><h2>Projects we’re proud of</h2></div>
+<div class="strip" id="strip"></div>
+
+<div class="wrap sec" id="find">
+<h2>Find us</h2>
+<div class="find">
+<div class="box"><h3>MR Printing Press and Digital Signage</h3><p>Below Kubali Bank, Bamundi Bazaar, Gangni, Meherpur, Bangladesh.</p></div>
+<div class="box"><h3>Owner</h3><p>Laice Ahmad<br>Phone: (number to add)</p></div>
+<div class="box"><h3>Manager</h3><p>(name to add)<br>Phone: (number to add)</p></div>
+<div class="box"><h3>WhatsApp</h3><p>01330525615<br>Ask for payment details here before you send money.</p></div>
+</div>
+<div class="social">
+<a class="btn" href="https://wa.me/8801330525615" target="_blank" rel="noopener">Order on WhatsApp</a>
+<a class="btn ghost" href="https://www.facebook.com/MRPrintingPress2003" target="_blank" rel="noopener">Facebook</a>
+<a class="btn ghost" href="https://www.tiktok.com/@mr.digital.signage" target="_blank" rel="noopener">TikTok</a>
+</div>
+</div>
+</main>
+<footer><div class="wrap">MR Printing Press and Digital Signage. Below Kubali Bank, Bamundi Bazaar, Gangni, Meherpur, Bangladesh.</div></footer>
+<a class="fab" href="https://wa.me/8801330525615" target="_blank" rel="noopener">WhatsApp us</a>
+
+<dialog id="dlg" aria-label="Project video"><div class="dhead"><span id="dt"></span><button class="btn ghost" id="dx" type="button">Close</button></div><div class="dbody" id="db"></div></dialog>
+
+<script>
+// To show a real photo on a catalog tile, add its file name here, for example: PHOTOS["Trophy"]="photos/trophy.jpg";
+var PHOTOS={};
+var CATS=[
+{n:"Banners",id:"banners",i:["White PVC banner","Black PVC banner","Event banner","Campaign banner","School banner","Shop banner"]},
+{n:"Stickers",id:"stickers",i:["Vinyl sticker","Inkjet sticker","Clear lamination sticker","3D lamination sticker","Sparkle lamination sticker","Honeycomb reflective sticker","Transparent sticker","Metal sticker"]},
+{n:"Customized designs",id:"custom",i:["T-shirt print","Cap print","Cup print","Water pot print","Plate print","Name print","DTF print","UV DTF print","Photo frame","Keyring"]},
+{n:"Lighting boards and digital signage",id:"lighting",i:["Lighting banner","Lighting signboard","Digital signage board","Shop signboard","Number plate"]},
+{n:"Interior decoration",id:"interior",i:["Full wall design","Floor design","Roof and ceiling design","Glass design","Restaurant interior","Shop interior","Complete business setup"]},
+{n:"Exterior and outside branding",id:"exterior",i:["Shop front banner","Outdoor poster","Outside sticker","Lighting signage","Glow sign board","Complete outside look"]},
+{n:"Awards and decorations",id:"awards",i:["Crest","Trophy","Medal","Honor board","Tiles","Nameplate","Name badge"]},
+{n:"Stamps and seals",id:"stamps",i:["Analog stamp","Digital stamp","Flash stamp"]},
+{n:"Office and business printing",id:"office",i:["Visiting card","Business special card","New year card","Cash memo","Invoice book","ID card","Cover","Poster","Handbill","Prospectus"]}
+];
+// To embed a TikTok video, add tt:"VIDEO_ID" (the long number in the video link). To add your own file, put its name in v, put its file name in v, for example: v:"videos/school-banner.mp4"
+var PROJECTS=[
+{t:"From our TikTok",v:"",tt:"7719030914432388358"},{t:"School event banner",v:""},{t:"Shop signboard",v:""},{t:"Trophy and crest set",v:""},
+{t:"Stamp and seal order",v:""},{t:"T-shirt and cap batch",v:""},{t:"Lighting banner",v:""}
+];
+function tile(n,i){var p=PHOTOS[n]?'<img class="ph" src="'+PHOTOS[n]+'" alt="'+n+'" loading="lazy">':'<div class="ph c'+(i%4)+'"></div>';return'<div class="tile">'+p+'<div class="nm">'+n+'</div></div>'}
+document.getElementById("chips").innerHTML=CATS.map(function(c){return'<a href="#'+c.id+'">'+c.n+'</a>'}).join("");
+document.getElementById("rows").innerHTML=CATS.map(function(c,k){var list=[];while(list.length<12){list=list.concat(c.i)}var t=list.map(tile).join("");return'<section class="cat" id="'+c.id+'"><h3><i></i>'+c.n+'</h3><div class="row"><div class="track'+(k%2?' rev':'')+'" style="--d:'+(34+k*4)+'s">'+t+t.replace(/class="tile"/g,'class="tile dup" aria-hidden="true"')+'</div></div></section>'}).join("");
+document.getElementById("strip").innerHTML=PROJECTS.map(function(p,i){return'<button class="proj" type="button" data-i="'+i+'"><div class="vid c'+(i%4)+'"><span class="play"></span></div><b>'+p.t+'</b><span>Tap to watch</span></button>'}).join("");
+var dlg=document.getElementById("dlg");
+document.getElementById("strip").addEventListener("click",function(e){var b=e.target.closest(".proj");if(!b)return;var p=PROJECTS[b.getAttribute("data-i")];
+ document.getElementById("dt").textContent=p.t;
+ document.getElementById("db").innerHTML=p.tt?'<iframe src="https://www.tiktok.com/embed/v2/'+p.tt+'" style="width:100%;height:70vh;border:0;border-radius:10px" allow="encrypted-media;fullscreen" title="TikTok video"></iframe>':p.v?'<video src="'+p.v+'" controls autoplay playsinline></video>':'<p>Video coming soon.</p>';
+ dlg.showModal()});
+function closeD(){var v=dlg.querySelector("video");if(v)v.pause();dlg.close()}
+document.getElementById("dx").addEventListener("click",closeD);
+dlg.addEventListener("click",function(e){if(e.target===dlg)closeD()});
+var gate=document.getElementById("gate"),root=document.documentElement;root.classList.add("lock");
+function enter(){gate.classList.add("off");root.classList.remove("lock");setTimeout(function(){gate.style.display="none"},1000)}
+document.getElementById("enter").addEventListener("click",enter);
+setTimeout(enter,6000);
+</script>
+</body>
+</html>

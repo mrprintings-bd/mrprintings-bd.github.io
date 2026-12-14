@@ -86,6 +86,10 @@ dialog::backdrop{background:rgba(5,8,18,.8)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
 }
 @media(prefers-reduced-motion:reduce){.dup{display:none}.gate{transition:none}}
+.hd{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,32px);padding:22px 16px;text-align:center}
+.hd .badge{padding:8px 12px;border-radius:16px}.hd .badge img{height:clamp(60px,11vw,120px)}
+.l1{font-weight:800;font-size:clamp(20px,4.5vw,44px);line-height:1.1}
+.l2{font-weight:800;font-size:clamp(30px,7vw,72px);line-height:1.05;color:var(--y)}
 </style>
 </head>
 <body>
@@ -100,10 +104,11 @@ dialog::backdrop{background:rgba(5,8,18,.8)}
 </div>
 
 <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div class="top">
-<a class="brand" href="#top"><span class="badge"><img src="MR%20Digital%20Signage%20logo.png" alt="" onerror="this.parentNode.style.display='none'"></span><span>MR Printing Press<br>and Digital Signage</span></a>
-<a class="btn" data-wa href="https://wa.me/8801330525615" target="_blank" rel="noopener">WhatsApp</a>
-</div>
+<header class="hd">
+<span class="badge"><img src="MR%20Digital%20Signage%20logo.png" alt="MR Printing Press logo" onerror="this.parentNode.style.display='none'"></span>
+<div class="hdt"><div class="l1">MR Printing Press</div><div class="l2">Digital Signage</div></div>
+<span class="badge"><img src="MR_Digital_Signage_logo02.png" alt="MR Digital Signage logo" onerror="this.parentNode.style.display='none'"></span>
+</header>
 
 <main id="top">
 <div class="intro"><h2>Everything we print.</h2><p>Banners, stickers, custom designs, lighting boards, interior and exterior decoration, awards, stamps and office printing, each in its own section. Ask us for anything you don’t see.</p></div>
@@ -116,9 +121,9 @@ dialog::backdrop{background:rgba(5,8,18,.8)}
 <div class="wrap sec" id="find">
 <h2>Find us</h2>
 <div class="find">
-<div class="box"><h3>MR Printing Press and Digital Signage</h3><p>Below Kubali Bank, Bamundi Bazaar, Gangni, Meherpur, Bangladesh.</p></div>
-<div class="box"><h3>Owner</h3><p>Laice Ahmad<br>Phone: (number to add)</p></div>
-<div class="box"><h3>Manager</h3><p>(name to add)<br>Phone: (number to add)</p></div>
+<div class="box"><h3>MR Printing Press and Digital Signage</h3><p>Below Pubali Bank, Bamundi Bazaar, Gangni, Meherpur, Bangladesh.</p></div>
+<div class="box"><h3>Owner</h3><p>Laice Ahmad<br>Phone: 01330 525615</p></div>
+<div class="box"><h3>Manager</h3><p>Md. Shohag Hossen (Shoaib)<br>Phone: 01301 304952</p></div>
 <div class="box"><h3>WhatsApp</h3><p>01330525615<br>Ask for payment details here before you send money.</p></div>
 </div>
 <div class="social">
@@ -128,7 +133,7 @@ dialog::backdrop{background:rgba(5,8,18,.8)}
 </div>
 </div>
 </main>
-<footer><div class="wrap">MR Printing Press and Digital Signage. Below Kubali Bank, Bamundi Bazaar, Gangni, Meherpur, Bangladesh.</div></footer>
+<footer><div class="wrap" style="text-align:center">Thank you for visiting our website.</div></footer>
 <a class="fab" href="https://wa.me/8801330525615" target="_blank" rel="noopener">WhatsApp us</a>
 
 <dialog id="dlg" aria-label="Project video"><div class="dhead"><span id="dt"></span><button class="btn ghost" id="dx" type="button">Close</button></div><div class="dbody" id="db"></div></dialog>
@@ -137,9 +142,9 @@ dialog::backdrop{background:rgba(5,8,18,.8)}
 // To show a real photo on a catalog tile, add its file name here, for example: PHOTOS["Trophy"]="photos/trophy.jpg";
 var PHOTOS={};
 var CATS=[
-{n:"Banners",id:"banners",i:["White PVC banner","Black PVC banner","Event banner","Campaign banner","School banner","Shop banner"]},
-{n:"Stickers",id:"stickers",i:["Vinyl sticker","Inkjet sticker","Clear lamination sticker","3D lamination sticker","Sparkle lamination sticker","Honeycomb reflective sticker","Transparent sticker","Metal sticker"]},
-{n:"Customized designs",id:"custom",i:["T-shirt print","Cap print","Cup print","Water pot print","Plate print","Name print","DTF print","UV DTF print","Photo frame","Keyring"]},
+{n:"Banners",id:"banners",i:["White PVC banner","Black PVC banner","Cloth banner","Festoon banner","Banner setting with metal frame"]},
+{n:"Stickers",id:"stickers",i:["Inkjet sticker","Vinyl sticker","Reflective sticker","Clear sticker","UV sticker","Glossy lamination","Matte lamination","Sparkle lamination","3D lamination","Transparent lamination"]},
+{n:"Customized designs",id:"custom",two:1,i:["T-shirt print","Cap print","Cup print","Water pot print","Plate print","Nameplate","DTF print","UV DTF print","Photo frame","Keyring"]},
 {n:"Lighting boards and digital signage",id:"lighting",i:["Lighting banner","Lighting signboard","Digital signage board","Shop signboard","Number plate"]},
 {n:"Interior decoration",id:"interior",i:["Full wall design","Floor design","Roof and ceiling design","Glass design","Restaurant interior","Shop interior","Complete business setup"]},
 {n:"Exterior and outside branding",id:"exterior",i:["Shop front banner","Outdoor poster","Outside sticker","Lighting signage","Glow sign board","Complete outside look"]},
@@ -154,7 +159,8 @@ var PROJECTS=[
 ];
 function tile(n,i){var p=PHOTOS[n]?'<img class="ph" src="'+PHOTOS[n]+'" alt="'+n+'" loading="lazy">':'<div class="ph c'+(i%4)+'"></div>';return'<div class="tile">'+p+'<div class="nm">'+n+'</div></div>'}
 document.getElementById("chips").innerHTML=CATS.map(function(c){return'<a href="#'+c.id+'">'+c.n+'</a>'}).join("");
-document.getElementById("rows").innerHTML=CATS.map(function(c,k){var list=[];while(list.length<12){list=list.concat(c.i)}var t=list.map(tile).join("");return'<section class="cat" id="'+c.id+'"><h3><i></i>'+c.n+'</h3><div class="row"><div class="track'+(k%2?' rev':'')+'" style="--d:'+(34+k*4)+'s">'+t+t.replace(/class="tile"/g,'class="tile dup" aria-hidden="true"')+'</div></div></section>'}).join("");
+function lane(items,k,rev){var list=[];while(list.length<12){list=list.concat(items)}var t=list.map(tile).join("");return'<div class="row"><div class="track'+(rev?' rev':'')+'" style="--d:'+(34+k*4)+'s">'+t+t.replace(/class="tile"/g,'class="tile dup" aria-hidden="true"')+'</div></div>'}
+document.getElementById("rows").innerHTML=CATS.map(function(c,k){var h=Math.ceil(c.i.length/2);var body=c.two?lane(c.i.slice(0,h),k,k%2)+lane(c.i.slice(h),k+1,!(k%2)):lane(c.i,k,k%2);return'<section class="cat" id="'+c.id+'"><h3><i></i>'+c.n+'</h3>'+body+'</section>'}).join("");
 document.getElementById("strip").innerHTML=PROJECTS.map(function(p,i){return'<button class="proj" type="button" data-i="'+i+'"><div class="vid c'+(i%4)+'"><span class="play"></span></div><b>'+p.t+'</b><span>Tap to watch</span></button>'}).join("");
 var dlg=document.getElementById("dlg");
 document.getElementById("strip").addEventListener("click",function(e){var b=e.target.closest(".proj");if(!b)return;var p=PROJECTS[b.getAttribute("data-i")];

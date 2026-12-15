@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Invoice sender | MR Printing Press and Digital Signage</title>
+<style>
+:root{--ink:#14213D;--line:#d9dde6;--c:#009FDA;--m:#D81B60;--y:#FFC107}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f5f9;color:var(--ink)}
+.bars{display:flex;height:8px}.bars i{flex:1}.bars i:nth-child(1){background:var(--c)}.bars i:nth-child(2){background:var(--m)}.bars i:nth-child(3){background:var(--y)}.bars i:nth-child(4){background:var(--ink)}
+main{max-width:560px;margin:0 auto;padding:18px}
+h1{font-size:24px;margin:8px 0 2px}
+.sub{color:#55607a;margin:0 0 16px;font-size:15px}
+form{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;padding:11px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:700 17px inherit;border:0;border-radius:10px;padding:14px;cursor:pointer;color:#fff}
+.send{background:#0b8a45}.ghost{background:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+pre{white-space:pre-wrap;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:14px;font:15px/1.5 inherit;margin:16px 0 0}
+.note{font-size:14px;color:#55607a}
+.sum{font-weight:800;font-size:18px}
+</style>
+</head>
+<body>
+<div class="bars"><i></i><i></i><i></i><i></i></div>
+<main>
+<h1>Send invoice on WhatsApp</h1>
+<p class="sub">Fill in the order, tap Send. WhatsApp opens with the invoice ready for the customer.</p>
+<form id="f">
+<label>Customer name<input id="cn" required></label>
+<label>Customer WhatsApp number<input id="cp" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" required></label>
+<label>What was ordered<textarea id="it" rows="3" placeholder="Example: Banner 8x3 ft, 24 sq ft" required></textarea></label>
+<div class="two">
+<label>Total (taka)<input id="tt" type="number" min="0" inputmode="decimal" required></label>
+<label>Paid now (taka)<input id="pd" type="number" min="0" inputmode="decimal" required></label>
+</div>
+<div class="sum" id="due">Due: 0 taka</div>
+<label>Payment method
+<select id="pm">
+<option>Cash</option>
+<option>bKash Personal</option>
+<option>bKash Merchant</option>
+<option>Nexus Pay (Dutch-Bangla Bank)</option>
+<option>Rocket</option>
+</select></label>
+<label>Transaction ID (leave empty for cash)<input id="tx" autocomplete="off"></label>
+<button class="send" type="submit">Send on WhatsApp</button>
+<button class="ghost" type="button" id="cp2">Copy invoice text</button>
+</form>
+<pre id="pv" aria-live="polite"></pre>
+<p class="note">The invoice number is made automatically on this device. It counts up each time you send one.</p>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function pad(n){return String(n).padStart(2,"0")}
+function wa(num){var d=num.replace(/\D/g,"");if(d.indexOf("880")===0)return d;if(d.charAt(0)==="0")return "88"+d;return "880"+d}
+function invNo(bump){var n=parseInt(localStorage.getItem("mrInv")||"0",10);if(bump){n+=1;localStorage.setItem("mrInv",String(n))}else{n+=1}
+ var d=new Date();return "MR-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+String(n).padStart(3,"0")}
+function build(bump){
+ var t=parseFloat($("tt").value)||0,p=parseFloat($("pd").value)||0,due=Math.max(t-p,0),d=new Date();
+ var st=due===0&&t>0?"PAID IN FULL":(p>0?"PART PAYMENT RECEIVED":"PAYMENT PENDING");
+ var lines=["*MR Printing Press and Digital Signage*","Below Pubali Bank, Bamundi Bazaar, Gangni, Meherpur","","*Invoice:* "+invNo(bump),"*Date:* "+pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear(),"*Customer:* "+$("cn").value,"*Order:* "+$("it").value,"*Total:* "+t+" taka","*Paid:* "+p+" taka","*Due:* "+due+" taka","*Method:* "+$("pm").value];
+ if($("tx").value.trim())lines.push("*Transaction ID:* "+$("tx").value.trim());
+ lines.push("*Status:* "+st,"","Thank you for choosing us. Quality, time, trust.","WhatsApp: 01330525615");
+ return lines.join("\n");
+}
+function refresh(){var t=parseFloat($("tt").value)||0,p=parseFloat($("pd").value)||0;$("due").textContent="Due: "+Math.max(t-p,0)+" taka";$("pv").textContent=build(false)}
+["cn","cp","it","tt","pd","pm","tx"].forEach(function(i){$(i).addEventListener("input",refresh)});
+refresh();
+$("f").addEventListener("submit",function(e){e.preventDefault();var m=build(true);window.open("https://wa.me/"+wa($("cp").value)+"?text="+encodeURIComponent(m),"_blank");refresh()});
+$("cp2").addEventListener("click",function(){var b=this,m=build(false);try{navigator.clipboard.writeText(m).then(function(){b.textContent="Copied"})}catch(x){b.textContent="Select the text below and copy it"}});
+</script>
+</body>
+</html>
